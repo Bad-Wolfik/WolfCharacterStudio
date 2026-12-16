@@ -1,0 +1,7 @@
+Wolf Character Studio 1.0d — Multi-pose garment fitting
+Requires installed 1.0c (not a standalone project).
+1. Stop Vite and Wolf Warp (Ctrl+C). Extract with overwrite into Wolf Character Studio.
+2. Start start-wolf-warp.cmd, then npm run dev; reload Ctrl+F5.
+3. In Wardrobe, select jeans first, click Prepare for animation in WeightXfer and wait for status. Then select sweater, prepare it. Open Animations and emotions. The preparation runs a heavy CPU solve; do not change outfits while it is running.
+4. Undo preparation restores pre-preparation positions and original skin weights. New Refit or body/fit slider changes invalidate previous preparation. Prepare lower layer before upper. No changes to original VRM assets.
+Uses existing NumPy/SciPy. No added dependencies. No cloth simulation. Skirts use old WeightXfer only. Does not export correction in VRM. Tests are offline on original female meshes, with actual glTF skin matrices and seven discrete poses (rest, idle, walk both sides, wave, raised arms, squat), not Windows/browser or all animation frames. Geometry solver uses sampled contacts, not continuous collision. Remaining intersections, especially jeans and some armpit/cuff contacts, are possible. Corrected sweater cuffs moved by up to 139.04 mm; the solver trades shape change against contact reduction. Changes are reversible. The graph fallback is used if robust-laplacian is unavailable.

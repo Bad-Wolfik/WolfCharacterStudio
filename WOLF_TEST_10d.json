@@ -1,0 +1,188 @@
+{
+  "knit_mh": {
+    "method": "sleeve-center+pose",
+    "before": [
+      {
+        "pose": "rest",
+        "vertices": 0,
+        "samples": 8,
+        "depth_mm": 10.867
+      },
+      {
+        "pose": "idle",
+        "vertices": 36,
+        "samples": 184,
+        "depth_mm": 19.792
+      },
+      {
+        "pose": "walk L",
+        "vertices": 46,
+        "samples": 197,
+        "depth_mm": 28.406
+      },
+      {
+        "pose": "walk R",
+        "vertices": 42,
+        "samples": 184,
+        "depth_mm": 28.031
+      },
+      {
+        "pose": "wave",
+        "vertices": 25,
+        "samples": 124,
+        "depth_mm": 16.972
+      },
+      {
+        "pose": "raise",
+        "vertices": 0,
+        "samples": 8,
+        "depth_mm": 10.862
+      },
+      {
+        "pose": "squat",
+        "vertices": 10,
+        "samples": 40,
+        "depth_mm": 14.565
+      }
+    ],
+    "after": [
+      {
+        "pose": "rest",
+        "vertices": 0,
+        "samples": 8,
+        "depth_mm": 9.513
+      },
+      {
+        "pose": "idle",
+        "vertices": 2,
+        "samples": 12,
+        "depth_mm": 9.513
+      },
+      {
+        "pose": "walk L",
+        "vertices": 7,
+        "samples": 32,
+        "depth_mm": 23.299
+      },
+      {
+        "pose": "walk R",
+        "vertices": 8,
+        "samples": 35,
+        "depth_mm": 21.192
+      },
+      {
+        "pose": "wave",
+        "vertices": 1,
+        "samples": 10,
+        "depth_mm": 9.513
+      },
+      {
+        "pose": "raise",
+        "vertices": 0,
+        "samples": 8,
+        "depth_mm": 9.513
+      },
+      {
+        "pose": "squat",
+        "vertices": 1,
+        "samples": 11,
+        "depth_mm": 9.513
+      }
+    ],
+    "accepted": true,
+    "max_mm": 139.04
+  },
+  "denim": {
+    "method": "WeightXfer+pose",
+    "before": [
+      {
+        "pose": "rest",
+        "vertices": 0,
+        "samples": 94,
+        "depth_mm": 53.36
+      },
+      {
+        "pose": "idle",
+        "vertices": 0,
+        "samples": 94,
+        "depth_mm": 53.36
+      },
+      {
+        "pose": "walk L",
+        "vertices": 0,
+        "samples": 95,
+        "depth_mm": 53.769
+      },
+      {
+        "pose": "walk R",
+        "vertices": 0,
+        "samples": 93,
+        "depth_mm": 48.286
+      },
+      {
+        "pose": "wave",
+        "vertices": 0,
+        "samples": 94,
+        "depth_mm": 53.36
+      },
+      {
+        "pose": "raise",
+        "vertices": 0,
+        "samples": 94,
+        "depth_mm": 53.36
+      },
+      {
+        "pose": "squat",
+        "vertices": 19,
+        "samples": 191,
+        "depth_mm": 53.62
+      }
+    ],
+    "after": [
+      {
+        "pose": "rest",
+        "vertices": 0,
+        "samples": 32,
+        "depth_mm": 47.688
+      },
+      {
+        "pose": "idle",
+        "vertices": 0,
+        "samples": 32,
+        "depth_mm": 47.688
+      },
+      {
+        "pose": "walk L",
+        "vertices": 0,
+        "samples": 32,
+        "depth_mm": 47.477
+      },
+      {
+        "pose": "walk R",
+        "vertices": 0,
+        "samples": 31,
+        "depth_mm": 47.677
+      },
+      {
+        "pose": "wave",
+        "vertices": 0,
+        "samples": 32,
+        "depth_mm": 47.688
+      },
+      {
+        "pose": "raise",
+        "vertices": 0,
+        "samples": 32,
+        "depth_mm": 47.688
+      },
+      {
+        "pose": "squat",
+        "vertices": 10,
+        "samples": 83,
+        "depth_mm": 48.328
+      }
+    ],
+    "accepted": true,
+    "max_mm": 45.0
+  }
+}

@@ -1,0 +1,2099 @@
+{
+  "release": "1.1a",
+  "source": "original VRM from prior update archives, direct NumPy/Python calculations, not browser",
+  "old_refit_reproduction": {
+    "female_denim": {
+      "self_before": 0,
+      "self_after": 747,
+      "contacts_before": 808,
+      "contacts_after": 156
+    },
+    "male_knit_mh": {
+      "self_before": 6,
+      "self_after": 199,
+      "contacts_before": 395,
+      "contacts_after": 6
+    }
+  },
+  "checks": {
+    "python_unit_tests": 9,
+    "mock_js_scenarios": 4,
+    "syntax": "Python and 4 JS/JSX files passed",
+    "http_health": "passed, protocol 5",
+    "browser": "not run",
+    "full_vite_build": "not run"
+  },
+  "cases": {
+    "female_denim": {
+      "fit": {
+        "method": "section-fit",
+        "crossings_before": 808,
+        "crossings_after": 206,
+        "self_before": 0,
+        "self_after": 0,
+        "quality_status": "partial",
+        "notes": "Actual Refit output reused from preceding numeric regression; no upper garment in test."
+      },
+      "pose": {
+        "backend": "graph-fallback",
+        "vertices": 12606,
+        "matched": 11657,
+        "preserved": 177,
+        "changed": 0,
+        "fallback": {
+          "rule": "closest-point weights",
+          "vertices": 177,
+          "share": 0.014040932889100428,
+          "reason": "49 Laplacian components without a matched vertex"
+        },
+        "seconds": 0.474,
+        "pose": {
+          "method": "original",
+          "before": [
+            {
+              "pose": "rest",
+              "vertices": 231,
+              "samples": 1337,
+              "depth_mm": 53.909
+            },
+            {
+              "pose": "idle",
+              "vertices": 231,
+              "samples": 1337,
+              "depth_mm": 53.909
+            },
+            {
+              "pose": "walk L",
+              "vertices": 231,
+              "samples": 1337,
+              "depth_mm": 53.876
+            },
+            {
+              "pose": "walk R",
+              "vertices": 231,
+              "samples": 1332,
+              "depth_mm": 53.813
+            },
+            {
+              "pose": "wave",
+              "vertices": 231,
+              "samples": 1337,
+              "depth_mm": 53.909
+            },
+            {
+              "pose": "raise",
+              "vertices": 231,
+              "samples": 1337,
+              "depth_mm": 53.909
+            },
+            {
+              "pose": "squat",
+              "vertices": 272,
+              "samples": 1553,
+              "depth_mm": 53.937
+            }
+          ],
+          "after": [
+            {
+              "pose": "rest",
+              "vertices": 231,
+              "samples": 1337,
+              "depth_mm": 53.909
+            },
+            {
+              "pose": "idle",
+              "vertices": 231,
+              "samples": 1337,
+              "depth_mm": 53.909
+            },
+            {
+              "pose": "walk L",
+              "vertices": 231,
+              "samples": 1337,
+              "depth_mm": 53.876
+            },
+            {
+              "pose": "walk R",
+              "vertices": 231,
+              "samples": 1332,
+              "depth_mm": 53.813
+            },
+            {
+              "pose": "wave",
+              "vertices": 231,
+              "samples": 1337,
+              "depth_mm": 53.909
+            },
+            {
+              "pose": "raise",
+              "vertices": 231,
+              "samples": 1337,
+              "depth_mm": 53.909
+            },
+            {
+              "pose": "squat",
+              "vertices": 272,
+              "samples": 1553,
+              "depth_mm": 53.937
+            }
+          ],
+          "accepted": false,
+          "quality_status": "rejected",
+          "baseline_exact": [
+            {
+              "pose": "rest",
+              "self": 0,
+              "contacts": 206,
+              "collapsed": 0,
+              "expanded": 0
+            },
+            {
+              "pose": "idle",
+              "self": 0,
+              "contacts": 206,
+              "collapsed": 0,
+              "expanded": 0
+            },
+            {
+              "pose": "walk L",
+              "self": 68,
+              "contacts": 205,
+              "collapsed": 25,
+              "expanded": 225
+            },
+            {
+              "pose": "walk R",
+              "self": 60,
+              "contacts": 207,
+              "collapsed": 17,
+              "expanded": 229
+            },
+            {
+              "pose": "wave",
+              "self": 0,
+              "contacts": 206,
+              "collapsed": 0,
+              "expanded": 0
+            },
+            {
+              "pose": "raise",
+              "self": 0,
+              "contacts": 206,
+              "collapsed": 0,
+              "expanded": 0
+            },
+            {
+              "pose": "squat",
+              "self": 253,
+              "contacts": 289,
+              "collapsed": 66,
+              "expanded": 100
+            }
+          ],
+          "cuff_mm": null,
+          "candidates": [
+            {
+              "method": "WeightXfer+pose",
+              "loss": 0.5679913354473959,
+              "rest_quality": {
+                "self": 250,
+                "collapsed": 80,
+                "expanded": 108,
+                "reversed": 187,
+                "reasons": [
+                  "self intersections increased",
+                  "collapsed faces",
+                  "reversed rest normals"
+                ]
+              },
+              "cuff_mm": null,
+              "frames": []
+            },
+            {
+              "method": "anatomical+pose",
+              "loss": 0.5679913354473959,
+              "rest_quality": {
+                "self": 250,
+                "collapsed": 80,
+                "expanded": 108,
+                "reversed": 187,
+                "reasons": [
+                  "self intersections increased",
+                  "collapsed faces",
+                  "reversed rest normals"
+                ]
+              },
+              "cuff_mm": null,
+              "frames": []
+            },
+            {
+              "method": "WeightXfer",
+              "loss": 6.271733195552331,
+              "rest_quality": {
+                "self": 0,
+                "collapsed": 0,
+                "expanded": 0,
+                "reversed": 0,
+                "reasons": [
+                  "walk R: new intersection or deformation"
+                ]
+              },
+              "cuff_mm": null,
+              "frames": [
+                {
+                  "pose": "rest",
+                  "self": 0,
+                  "contacts": 206,
+                  "collapsed": 0,
+                  "expanded": 0
+                },
+                {
+                  "pose": "idle",
+                  "self": 0,
+                  "contacts": 206,
+                  "collapsed": 0,
+                  "expanded": 0
+                },
+                {
+                  "pose": "walk L",
+                  "self": 25,
+                  "contacts": 205,
+                  "collapsed": 1,
+                  "expanded": 64
+                },
+                {
+                  "pose": "walk R",
+                  "self": 36,
+                  "contacts": 208,
+                  "collapsed": 1,
+                  "expanded": 84
+                }
+              ]
+            },
+            {
+              "method": "anatomical",
+              "loss": 6.271733195552331,
+              "rest_quality": {
+                "self": 0,
+                "collapsed": 0,
+                "expanded": 0,
+                "reversed": 0,
+                "reasons": [
+                  "walk R: new intersection or deformation"
+                ]
+              },
+              "cuff_mm": null,
+              "frames": [
+                {
+                  "pose": "rest",
+                  "self": 0,
+                  "contacts": 206,
+                  "collapsed": 0,
+                  "expanded": 0
+                },
+                {
+                  "pose": "idle",
+                  "self": 0,
+                  "contacts": 206,
+                  "collapsed": 0,
+                  "expanded": 0
+                },
+                {
+                  "pose": "walk L",
+                  "self": 39,
+                  "contacts": 205,
+                  "collapsed": 1,
+                  "expanded": 85
+                },
+                {
+                  "pose": "walk R",
+                  "self": 33,
+                  "contacts": 208,
+                  "collapsed": 1,
+                  "expanded": 103
+                }
+              ]
+            }
+          ],
+          "reason": "No candidate passed independent geometry checks"
+        }
+      },
+      "new_self": 0
+    },
+    "female_knit_mh": {
+      "fit": {
+        "before": 798,
+        "after": 142,
+        "samples_before": 5970,
+        "samples_after": 1047,
+        "crossings_before": 366,
+        "crossings_after": 295,
+        "depth_before_mm": 50.175,
+        "depth_after_mm": 13.586,
+        "moved": 2511,
+        "method": "knit-section-fit",
+        "max_mm": 123.16,
+        "stretch95": 1.646,
+        "bad_edges": 0,
+        "edges": 6746,
+        "hidden_faces": 0,
+        "self_before": 4,
+        "self_after": 4,
+        "notes": [],
+        "quality_status": "partial",
+        "candidates": [
+          {
+            "method": "knit-section-fit",
+            "max_mm": 118.98,
+            "stretch95": 1.497,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 192,
+            "samples": 1348,
+            "depth_mm": 14.083,
+            "loss": 2.2936928319008412e-06,
+            "crossings": 325,
+            "self": 4,
+            "collapsed": 0,
+            "expanded": 0,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              16.28377752740523,
+              15.737000766504288
+            ],
+            "selected_at_stage": true
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 123.16,
+            "stretch95": 1.497,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 186,
+            "samples": 1316,
+            "depth_mm": 14.083,
+            "loss": 2.2453720909210716e-06,
+            "crossings": 324,
+            "self": 4,
+            "collapsed": 0,
+            "expanded": 1,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              16.284997360681338,
+              15.737679376026936
+            ],
+            "selected_at_stage": true
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 118.98,
+            "stretch95": 1.646,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 127,
+            "samples": 970,
+            "depth_mm": 11.737,
+            "loss": 1.049094113499519e-06,
+            "crossings": 356,
+            "self": 4,
+            "collapsed": 0,
+            "expanded": 0,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              16.28377752740523,
+              15.737000766504288
+            ]
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 123.16,
+            "stretch95": 1.646,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 121,
+            "samples": 938,
+            "depth_mm": 11.655,
+            "loss": 1.0007733725197496e-06,
+            "crossings": 355,
+            "self": 4,
+            "collapsed": 0,
+            "expanded": 1,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              16.284997360681338,
+              15.737679376026936
+            ]
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 118.98,
+            "stretch95": 1.646,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 148,
+            "samples": 1079,
+            "depth_mm": 13.586,
+            "loss": 1.7562570111689634e-06,
+            "crossings": 296,
+            "self": 4,
+            "collapsed": 0,
+            "expanded": 0,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              16.28377752740523,
+              15.737000766504288
+            ],
+            "selected_at_stage": true
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 123.16,
+            "stretch95": 1.646,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 142,
+            "samples": 1047,
+            "depth_mm": 13.586,
+            "loss": 1.7079362701891935e-06,
+            "crossings": 295,
+            "self": 4,
+            "collapsed": 0,
+            "expanded": 1,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              16.284997360681338,
+              15.737679376026936
+            ],
+            "selected_at_stage": true
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 118.98,
+            "stretch95": 1.485,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 189,
+            "samples": 1243,
+            "depth_mm": 21.445,
+            "loss": 3.946143132324448e-06,
+            "crossings": 374,
+            "self": 4,
+            "collapsed": 0,
+            "expanded": 81,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              16.28377752740523,
+              15.737000766504288
+            ]
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 123.16,
+            "stretch95": 1.485,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 183,
+            "samples": 1211,
+            "depth_mm": 21.445,
+            "loss": 3.897822391344679e-06,
+            "crossings": 373,
+            "self": 4,
+            "collapsed": 0,
+            "expanded": 82,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              16.284997360681338,
+              15.737679376026936
+            ]
+          },
+          {
+            "method": "cuff-align",
+            "max_mm": 135.02,
+            "stretch95": 1.259,
+            "bad_edges": 4,
+            "edges": 6746,
+            "vertices": 774,
+            "samples": 5811,
+            "depth_mm": 50.175,
+            "loss": 0.0001283225319359949,
+            "crossings": 331,
+            "self": 49,
+            "collapsed": 2,
+            "expanded": 26,
+            "reversed": 13,
+            "reasons": [
+              "self intersections increased",
+              "reversed rest normals"
+            ],
+            "cuff_mm": [
+              13.645292505764068,
+              12.254396178159663
+            ]
+          },
+          {
+            "method": "cuff-align",
+            "max_mm": 101.26,
+            "stretch95": 1.208,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 795,
+            "samples": 5978,
+            "depth_mm": 50.175,
+            "loss": 0.00012859634853298275,
+            "crossings": 386,
+            "self": 14,
+            "collapsed": 2,
+            "expanded": 15,
+            "reversed": 5,
+            "reasons": [
+              "self intersections increased",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              32.93673626382139,
+              32.63762953810307
+            ]
+          },
+          {
+            "method": "cuff-align",
+            "max_mm": 67.51,
+            "stretch95": 1.149,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 801,
+            "samples": 6035,
+            "depth_mm": 50.175,
+            "loss": 0.00012882487074194538,
+            "crossings": 388,
+            "self": 4,
+            "collapsed": 1,
+            "expanded": 9,
+            "reversed": 0,
+            "reasons": [
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              61.759127308123695,
+              61.648699210762565
+            ]
+          },
+          {
+            "method": "cuff-align",
+            "max_mm": 33.75,
+            "stretch95": 1.076,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 802,
+            "samples": 6005,
+            "depth_mm": 50.175,
+            "loss": 0.0001294206782274438,
+            "crossings": 378,
+            "self": 4,
+            "collapsed": 0,
+            "expanded": 1,
+            "reversed": 0,
+            "reasons": [
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              91.2786962921115,
+              91.26100988533872
+            ]
+          },
+          {
+            "method": "local",
+            "max_mm": 92.0,
+            "stretch95": 1.67,
+            "bad_edges": 14,
+            "edges": 6746,
+            "vertices": 0,
+            "samples": 165,
+            "depth_mm": 24.605,
+            "loss": 4.414070884764152e-07,
+            "crossings": 197,
+            "self": 105,
+            "collapsed": 42,
+            "expanded": 141,
+            "reversed": 47,
+            "reasons": [
+              "self intersections increased",
+              "collapsed faces",
+              "reversed rest normals",
+              "expanded faces",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              119.4853817140434,
+              119.4853817140434
+            ]
+          },
+          {
+            "method": "refit",
+            "max_mm": 85.19,
+            "stretch95": 1.43,
+            "bad_edges": 10,
+            "edges": 6746,
+            "vertices": 0,
+            "samples": 270,
+            "depth_mm": 14.379,
+            "loss": 3.2390133189062486e-07,
+            "crossings": 234,
+            "self": 227,
+            "collapsed": 16,
+            "expanded": 57,
+            "reversed": 43,
+            "reasons": [
+              "self intersections increased",
+              "collapsed faces",
+              "reversed rest normals",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              44.82080987829616,
+              44.09516647966809
+            ]
+          },
+          {
+            "method": "knit-section-fit+surface",
+            "max_mm": 135.53,
+            "stretch95": 1.676,
+            "bad_edges": 19,
+            "edges": 6746,
+            "vertices": 4,
+            "samples": 21,
+            "depth_mm": 4.713,
+            "loss": 4.715254152225584e-09,
+            "crossings": 33,
+            "self": 88,
+            "collapsed": 2,
+            "expanded": 83,
+            "reversed": 48,
+            "reasons": [
+              "self intersections increased",
+              "reversed rest normals"
+            ],
+            "cuff_mm": [
+              13.126416062603198,
+              12.863743236278248
+            ]
+          },
+          {
+            "method": "knit-section-fit+clearance",
+            "max_mm": 135.17,
+            "stretch95": 1.693,
+            "bad_edges": 12,
+            "edges": 6746,
+            "vertices": 6,
+            "samples": 22,
+            "depth_mm": 7.025,
+            "loss": 2.2758509603846725e-08,
+            "crossings": 25,
+            "self": 91,
+            "collapsed": 1,
+            "expanded": 82,
+            "reversed": 40,
+            "reasons": [
+              "self intersections increased",
+              "reversed rest normals"
+            ],
+            "cuff_mm": [
+              13.850134494904871,
+              13.712344335844486
+            ]
+          },
+          {
+            "method": "knit-section-fit+sleeve",
+            "max_mm": 141.11,
+            "stretch95": 1.648,
+            "bad_edges": 6,
+            "edges": 6746,
+            "vertices": 108,
+            "samples": 747,
+            "depth_mm": 13.586,
+            "loss": 1.3427277395869428e-06,
+            "crossings": 191,
+            "self": 22,
+            "collapsed": 12,
+            "expanded": 13,
+            "reversed": 10,
+            "reasons": [
+              "self intersections increased",
+              "collapsed faces",
+              "reversed rest normals"
+            ],
+            "cuff_mm": [
+              13.884208841768542,
+              13.554556918343092
+            ]
+          },
+          {
+            "method": "knit-section-fit+sleeve",
+            "max_mm": 145.11,
+            "stretch95": 1.649,
+            "bad_edges": 4,
+            "edges": 6746,
+            "vertices": 108,
+            "samples": 739,
+            "depth_mm": 13.586,
+            "loss": 1.3231351068198247e-06,
+            "crossings": 181,
+            "self": 41,
+            "collapsed": 10,
+            "expanded": 16,
+            "reversed": 15,
+            "reasons": [
+              "self intersections increased",
+              "collapsed faces",
+              "reversed rest normals"
+            ],
+            "cuff_mm": [
+              13.606005057090437,
+              12.9354995408275
+            ]
+          },
+          {
+            "method": "knit-section-fit+surface-damped",
+            "max_mm": 67.76,
+            "stretch95": 1.324,
+            "bad_edges": 2,
+            "edges": 6746,
+            "vertices": 466,
+            "samples": 3673,
+            "depth_mm": 24.974,
+            "loss": 1.4555963022282297e-05,
+            "crossings": 508,
+            "self": 41,
+            "collapsed": 0,
+            "expanded": 24,
+            "reversed": 8,
+            "reasons": [
+              "self intersections increased",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              61.386448658313945,
+              61.345026083298464
+            ]
+          },
+          {
+            "method": "knit-section-fit+surface-damped",
+            "max_mm": 33.88,
+            "stretch95": 1.161,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 614,
+            "samples": 4730,
+            "depth_mm": 37.618,
+            "loss": 5.5516984861827814e-05,
+            "crossings": 446,
+            "self": 13,
+            "collapsed": 2,
+            "expanded": 6,
+            "reversed": 2,
+            "reasons": [
+              "self intersections increased",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              90.19401701565207,
+              90.18694761843578
+            ]
+          },
+          {
+            "method": "knit-section-fit+surface-damped",
+            "max_mm": 16.94,
+            "stretch95": 1.079,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 694,
+            "samples": 5244,
+            "depth_mm": 43.809,
+            "loss": 8.817556290614241e-05,
+            "crossings": 424,
+            "self": 9,
+            "collapsed": 0,
+            "expanded": 0,
+            "reversed": 0,
+            "reasons": [
+              "self intersections increased",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              104.84321647492008,
+              104.84118243767847
+            ]
+          },
+          {
+            "method": "knit-section-fit+clearance-damped",
+            "max_mm": 67.58,
+            "stretch95": 1.332,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 444,
+            "samples": 3591,
+            "depth_mm": 24.455,
+            "loss": 1.379877954555991e-05,
+            "crossings": 484,
+            "self": 27,
+            "collapsed": 3,
+            "expanded": 20,
+            "reversed": 9,
+            "reasons": [
+              "self intersections increased",
+              "reversed rest normals",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              61.14180274470564,
+              61.11163057768769
+            ]
+          },
+          {
+            "method": "knit-section-fit+clearance-damped",
+            "max_mm": 33.79,
+            "stretch95": 1.161,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 608,
+            "samples": 4681,
+            "depth_mm": 37.379,
+            "loss": 5.48632420191768e-05,
+            "crossings": 440,
+            "self": 11,
+            "collapsed": 2,
+            "expanded": 6,
+            "reversed": 1,
+            "reasons": [
+              "self intersections increased",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              90.007799861186,
+              90.03185291399907
+            ]
+          },
+          {
+            "method": "knit-section-fit+clearance-damped",
+            "max_mm": 16.9,
+            "stretch95": 1.079,
+            "bad_edges": 0,
+            "edges": 6746,
+            "vertices": 689,
+            "samples": 5221,
+            "depth_mm": 43.689,
+            "loss": 8.77992541642197e-05,
+            "crossings": 429,
+            "self": 9,
+            "collapsed": 0,
+            "expanded": 0,
+            "reversed": 0,
+            "reasons": [
+              "self intersections increased",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              104.72262976362306,
+              104.73749858593956
+            ]
+          }
+        ],
+        "cuff_mm": [
+          16.284997360681338,
+          15.737679376026936
+        ]
+      },
+      "pose": {
+        "backend": "graph-fallback",
+        "vertices": 2511,
+        "matched": 2112,
+        "preserved": 0,
+        "changed": 0,
+        "fallback": null,
+        "seconds": 0.191,
+        "pose": {
+          "method": "original",
+          "before": [
+            {
+              "pose": "rest",
+              "vertices": 142,
+              "samples": 744,
+              "depth_mm": 13.586
+            },
+            {
+              "pose": "idle",
+              "vertices": 176,
+              "samples": 895,
+              "depth_mm": 25.983
+            },
+            {
+              "pose": "walk L",
+              "vertices": 173,
+              "samples": 895,
+              "depth_mm": 25.739
+            },
+            {
+              "pose": "walk R",
+              "vertices": 169,
+              "samples": 883,
+              "depth_mm": 26.392
+            },
+            {
+              "pose": "wave",
+              "vertices": 171,
+              "samples": 902,
+              "depth_mm": 23.811
+            },
+            {
+              "pose": "raise",
+              "vertices": 167,
+              "samples": 848,
+              "depth_mm": 28.911
+            },
+            {
+              "pose": "squat",
+              "vertices": 168,
+              "samples": 876,
+              "depth_mm": 24.749
+            }
+          ],
+          "after": [
+            {
+              "pose": "rest",
+              "vertices": 142,
+              "samples": 744,
+              "depth_mm": 13.586
+            },
+            {
+              "pose": "idle",
+              "vertices": 176,
+              "samples": 895,
+              "depth_mm": 25.983
+            },
+            {
+              "pose": "walk L",
+              "vertices": 173,
+              "samples": 895,
+              "depth_mm": 25.739
+            },
+            {
+              "pose": "walk R",
+              "vertices": 169,
+              "samples": 883,
+              "depth_mm": 26.392
+            },
+            {
+              "pose": "wave",
+              "vertices": 171,
+              "samples": 902,
+              "depth_mm": 23.811
+            },
+            {
+              "pose": "raise",
+              "vertices": 167,
+              "samples": 848,
+              "depth_mm": 28.911
+            },
+            {
+              "pose": "squat",
+              "vertices": 168,
+              "samples": 876,
+              "depth_mm": 24.749
+            }
+          ],
+          "accepted": false,
+          "quality_status": "rejected",
+          "baseline_exact": [
+            {
+              "pose": "rest",
+              "self": 4,
+              "contacts": 295,
+              "collapsed": 0,
+              "expanded": 0
+            },
+            {
+              "pose": "idle",
+              "self": 178,
+              "contacts": 369,
+              "collapsed": 8,
+              "expanded": 9
+            },
+            {
+              "pose": "walk L",
+              "self": 108,
+              "contacts": 354,
+              "collapsed": 6,
+              "expanded": 11
+            },
+            {
+              "pose": "walk R",
+              "self": 110,
+              "contacts": 353,
+              "collapsed": 4,
+              "expanded": 11
+            },
+            {
+              "pose": "wave",
+              "self": 147,
+              "contacts": 380,
+              "collapsed": 6,
+              "expanded": 24
+            },
+            {
+              "pose": "raise",
+              "self": 4,
+              "contacts": 313,
+              "collapsed": 0,
+              "expanded": 25
+            },
+            {
+              "pose": "squat",
+              "self": 48,
+              "contacts": 340,
+              "collapsed": 21,
+              "expanded": 6
+            }
+          ],
+          "cuff_mm": [
+            16.284997360681338,
+            15.737679376026936
+          ],
+          "candidates": [
+            {
+              "method": "sleeve-center+pose",
+              "loss": 0.0066465477442099455,
+              "rest_quality": {
+                "self": 136,
+                "collapsed": 35,
+                "expanded": 102,
+                "reversed": 68,
+                "reasons": [
+                  "self intersections increased",
+                  "collapsed faces",
+                  "reversed rest normals",
+                  "expanded faces"
+                ]
+              },
+              "cuff_mm": [
+                14.435524313126276,
+                12.324976910700991
+              ],
+              "frames": []
+            },
+            {
+              "method": "WeightXfer+pose",
+              "loss": 0.007637540318541956,
+              "rest_quality": {
+                "self": 99,
+                "collapsed": 32,
+                "expanded": 99,
+                "reversed": 57,
+                "reasons": [
+                  "self intersections increased",
+                  "collapsed faces",
+                  "reversed rest normals",
+                  "expanded faces"
+                ]
+              },
+              "cuff_mm": [
+                14.325936287552677,
+                14.089693295305201
+              ],
+              "frames": []
+            },
+            {
+              "method": "sleeve-center",
+              "loss": 0.19466586283265513,
+              "rest_quality": {
+                "self": 52,
+                "collapsed": 4,
+                "expanded": 18,
+                "reversed": 24,
+                "reasons": [
+                  "self intersections increased",
+                  "reversed rest normals"
+                ]
+              },
+              "cuff_mm": [
+                11.46941954041148,
+                10.45085410287131
+              ],
+              "frames": []
+            },
+            {
+              "method": "WeightXfer",
+              "loss": 0.22797847563475765,
+              "rest_quality": {
+                "self": 4,
+                "collapsed": 0,
+                "expanded": 0,
+                "reversed": 0,
+                "reasons": [
+                  "idle: new intersection or deformation"
+                ]
+              },
+              "cuff_mm": [
+                16.284997360681338,
+                15.737679376026936
+              ],
+              "frames": [
+                {
+                  "pose": "rest",
+                  "self": 4,
+                  "contacts": 295,
+                  "collapsed": 0,
+                  "expanded": 0
+                },
+                {
+                  "pose": "idle",
+                  "self": 164,
+                  "contacts": 379,
+                  "collapsed": 10,
+                  "expanded": 4
+                }
+              ]
+            },
+            {
+              "method": "anatomical",
+              "loss": 0.2303426027381858,
+              "rest_quality": {
+                "self": 4,
+                "collapsed": 0,
+                "expanded": 0,
+                "reversed": 0,
+                "reasons": [
+                  "idle: new intersection or deformation"
+                ]
+              },
+              "cuff_mm": [
+                16.284997360681338,
+                15.737679376026936
+              ],
+              "frames": [
+                {
+                  "pose": "rest",
+                  "self": 4,
+                  "contacts": 295,
+                  "collapsed": 0,
+                  "expanded": 0
+                },
+                {
+                  "pose": "idle",
+                  "self": 154,
+                  "contacts": 383,
+                  "collapsed": 5,
+                  "expanded": 4
+                }
+              ]
+            }
+          ],
+          "reason": "No candidate passed independent geometry checks"
+        }
+      },
+      "new_self": 4
+    },
+    "male_knit_mh": {
+      "fit": {
+        "before": 1019,
+        "after": 189,
+        "samples_before": 7783,
+        "samples_after": 1477,
+        "crossings_before": 395,
+        "crossings_after": 349,
+        "depth_before_mm": 48.552,
+        "depth_after_mm": 16.192,
+        "moved": 2511,
+        "method": "knit-section-fit",
+        "max_mm": 125.53,
+        "stretch95": 1.644,
+        "bad_edges": 0,
+        "edges": 6750,
+        "hidden_faces": 0,
+        "self_before": 6,
+        "self_after": 6,
+        "notes": [],
+        "quality_status": "partial",
+        "candidates": [
+          {
+            "method": "knit-section-fit",
+            "max_mm": 122.8,
+            "stretch95": 1.494,
+            "bad_edges": 0,
+            "edges": 6750,
+            "vertices": 307,
+            "samples": 2273,
+            "depth_mm": 25.343,
+            "loss": 1.327931328715469e-05,
+            "crossings": 497,
+            "self": 6,
+            "collapsed": 0,
+            "expanded": 0,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              15.597132816316412,
+              15.317656126023207
+            ]
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 125.53,
+            "stretch95": 1.495,
+            "bad_edges": 0,
+            "edges": 6750,
+            "vertices": 287,
+            "samples": 2129,
+            "depth_mm": 25.343,
+            "loss": 1.3096330877693916e-05,
+            "crossings": 456,
+            "self": 6,
+            "collapsed": 0,
+            "expanded": 2,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              15.31927293268621,
+              14.921682409839478
+            ]
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 122.8,
+            "stretch95": 1.643,
+            "bad_edges": 0,
+            "edges": 6750,
+            "vertices": 209,
+            "samples": 1621,
+            "depth_mm": 16.192,
+            "loss": 4.64261420075055e-06,
+            "crossings": 390,
+            "self": 6,
+            "collapsed": 0,
+            "expanded": 0,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              15.597132816316412,
+              15.317656126023207
+            ],
+            "selected_at_stage": true
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 125.53,
+            "stretch95": 1.644,
+            "bad_edges": 0,
+            "edges": 6750,
+            "vertices": 189,
+            "samples": 1477,
+            "depth_mm": 16.192,
+            "loss": 4.459631791289773e-06,
+            "crossings": 349,
+            "self": 6,
+            "collapsed": 0,
+            "expanded": 2,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              15.31927293268621,
+              14.921682409839478
+            ],
+            "selected_at_stage": true
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 122.8,
+            "stretch95": 1.643,
+            "bad_edges": 0,
+            "edges": 6750,
+            "vertices": 246,
+            "samples": 1855,
+            "depth_mm": 25.804,
+            "loss": 1.2604375771195368e-05,
+            "crossings": 359,
+            "self": 6,
+            "collapsed": 0,
+            "expanded": 0,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              15.597132816316412,
+              15.317656126023207
+            ]
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 125.53,
+            "stretch95": 1.644,
+            "bad_edges": 0,
+            "edges": 6750,
+            "vertices": 226,
+            "samples": 1711,
+            "depth_mm": 25.804,
+            "loss": 1.242139336173459e-05,
+            "crossings": 318,
+            "self": 6,
+            "collapsed": 0,
+            "expanded": 2,
+            "reversed": 0,
+            "reasons": [],
+            "cuff_mm": [
+              15.31927293268621,
+              14.921682409839478
+            ]
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 122.8,
+            "stretch95": 1.48,
+            "bad_edges": 0,
+            "edges": 6750,
+            "vertices": 362,
+            "samples": 2552,
+            "depth_mm": 21.435,
+            "loss": 1.0462587252512578e-05,
+            "crossings": 473,
+            "self": 6,
+            "collapsed": 0,
+            "expanded": 84,
+            "reversed": 0,
+            "reasons": [
+              "expanded faces"
+            ],
+            "cuff_mm": [
+              15.597132816316412,
+              15.317656126023207
+            ]
+          },
+          {
+            "method": "knit-section-fit",
+            "max_mm": 125.53,
+            "stretch95": 1.481,
+            "bad_edges": 0,
+            "edges": 6750,
+            "vertices": 342,
+            "samples": 2408,
+            "depth_mm": 21.435,
+            "loss": 1.0279604843051803e-05,
+            "crossings": 432,
+            "self": 6,
+            "collapsed": 0,
+            "expanded": 86,
+            "reversed": 0,
+            "reasons": [
+              "expanded faces"
+            ],
+            "cuff_mm": [
+              15.31927293268621,
+              14.921682409839478
+            ]
+          },
+          {
+            "method": "cuff-align",
+            "max_mm": 140.95,
+            "stretch95": 1.308,
+            "bad_edges": 4,
+            "edges": 6750,
+            "vertices": 983,
+            "samples": 7493,
+            "depth_mm": 48.552,
+            "loss": 0.00012858023545145666,
+            "crossings": 338,
+            "self": 51,
+            "collapsed": 7,
+            "expanded": 32,
+            "reversed": 15,
+            "reasons": [
+              "self intersections increased",
+              "reversed rest normals"
+            ],
+            "cuff_mm": [
+              16.384178852493875,
+              15.13321841704462
+            ]
+          },
+          {
+            "method": "cuff-align",
+            "max_mm": 105.71,
+            "stretch95": 1.228,
+            "bad_edges": 0,
+            "edges": 6750,
+            "vertices": 1007,
+            "samples": 7679,
+            "depth_mm": 48.552,
+            "loss": 0.00012888403118724632,
+            "crossings": 419,
+            "self": 15,
+            "collapsed": 2,
+            "expanded": 15,
+            "reversed": 6,
+            "reasons": [
+              "self intersections increased",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              33.18586433178765,
+              32.90413809515173
+            ]
+          },
+          {
+            "method": "cuff-align",
+            "max_mm": 70.47,
+            "stretch95": 1.158,
+            "bad_edges": 0,
+            "edges": 6750,
+            "vertices": 1015,
+            "samples": 7756,
+            "depth_mm": 48.552,
+            "loss": 0.00012954557966694238,
+            "crossings": 408,
+            "self": 6,
+            "collapsed": 1,
+            "expanded": 10,
+            "reversed": 0,
+            "reasons": [
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              62.325472125110565,
+              62.337758752494146
+            ]
+          },
+          {
+            "method": "cuff-align",
+            "max_mm": 35.24,
+            "stretch95": 1.079,
+            "bad_edges": 0,
+            "edges": 6750,
+            "vertices": 1015,
+            "samples": 7769,
+            "depth_mm": 48.552,
+            "loss": 0.0001304698252388165,
+            "crossings": 403,
+            "self": 6,
+            "collapsed": 0,
+            "expanded": 1,
+            "reversed": 0,
+            "reasons": [
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              92.1668983306687,
+              92.1596891776526
+            ]
+          },
+          {
+            "method": "local",
+            "max_mm": 100.64,
+            "stretch95": 1.678,
+            "bad_edges": 39,
+            "edges": 6750,
+            "vertices": 4,
+            "samples": 341,
+            "depth_mm": 27.237,
+            "loss": 1.616740113322124e-06,
+            "crossings": 303,
+            "self": 145,
+            "collapsed": 52,
+            "expanded": 160,
+            "reversed": 47,
+            "reasons": [
+              "self intersections increased",
+              "collapsed faces",
+              "reversed rest normals",
+              "expanded faces",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              121.67011390913012,
+              121.67011390913012
+            ]
+          },
+          {
+            "method": "refit",
+            "max_mm": 101.51,
+            "stretch95": 1.422,
+            "bad_edges": 49,
+            "edges": 6750,
+            "vertices": 0,
+            "samples": 330,
+            "depth_mm": 16.023,
+            "loss": 7.195289098157655e-07,
+            "crossings": 379,
+            "self": 242,
+            "collapsed": 28,
+            "expanded": 85,
+            "reversed": 44,
+            "reasons": [
+              "self intersections increased",
+              "collapsed faces",
+              "reversed rest normals",
+              "expanded faces",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              43.961107787947974,
+              42.66190519468313
+            ]
+          },
+          {
+            "method": "knit-section-fit+surface",
+            "max_mm": 138.84,
+            "stretch95": 1.649,
+            "bad_edges": 15,
+            "edges": 6750,
+            "vertices": 4,
+            "samples": 21,
+            "depth_mm": 9.925,
+            "loss": 2.593866714490984e-08,
+            "crossings": 46,
+            "self": 132,
+            "collapsed": 3,
+            "expanded": 140,
+            "reversed": 60,
+            "reasons": [
+              "self intersections increased",
+              "reversed rest normals",
+              "expanded faces"
+            ],
+            "cuff_mm": [
+              9.83902315489215,
+              10.48759894081741
+            ]
+          },
+          {
+            "method": "knit-section-fit+clearance",
+            "max_mm": 137.41,
+            "stretch95": 1.672,
+            "bad_edges": 16,
+            "edges": 6750,
+            "vertices": 2,
+            "samples": 28,
+            "depth_mm": 12.649,
+            "loss": 4.802699971214608e-08,
+            "crossings": 30,
+            "self": 168,
+            "collapsed": 8,
+            "expanded": 146,
+            "reversed": 35,
+            "reasons": [
+              "self intersections increased",
+              "reversed rest normals",
+              "expanded faces"
+            ],
+            "cuff_mm": [
+              7.64963750038068,
+              7.492499185044306
+            ]
+          },
+          {
+            "method": "knit-section-fit+sleeve",
+            "max_mm": 143.66,
+            "stretch95": 1.645,
+            "bad_edges": 4,
+            "edges": 6750,
+            "vertices": 122,
+            "samples": 1000,
+            "depth_mm": 16.192,
+            "loss": 4.011220006881236e-06,
+            "crossings": 212,
+            "self": 44,
+            "collapsed": 6,
+            "expanded": 12,
+            "reversed": 2,
+            "reasons": [
+              "self intersections increased"
+            ],
+            "cuff_mm": [
+              10.368907646637982,
+              10.047564392304993
+            ]
+          },
+          {
+            "method": "knit-section-fit+sleeve",
+            "max_mm": 147.7,
+            "stretch95": 1.647,
+            "bad_edges": 8,
+            "edges": 6750,
+            "vertices": 122,
+            "samples": 996,
+            "depth_mm": 16.192,
+            "loss": 3.986825471792258e-06,
+            "crossings": 197,
+            "self": 62,
+            "collapsed": 18,
+            "expanded": 14,
+            "reversed": 11,
+            "reasons": [
+              "self intersections increased",
+              "collapsed faces",
+              "reversed rest normals"
+            ],
+            "cuff_mm": [
+              8.906406505467693,
+              8.570009444792555
+            ]
+          },
+          {
+            "method": "knit-section-fit+surface-damped",
+            "max_mm": 69.42,
+            "stretch95": 1.324,
+            "bad_edges": 6,
+            "edges": 6750,
+            "vertices": 518,
+            "samples": 3858,
+            "depth_mm": 23.178,
+            "loss": 1.6853622373673996e-05,
+            "crossings": 587,
+            "self": 33,
+            "collapsed": 0,
+            "expanded": 37,
+            "reversed": 23,
+            "reasons": [
+              "self intersections increased",
+              "reversed rest normals",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              62.12457883696798,
+              62.15669033539906
+            ]
+          },
+          {
+            "method": "knit-section-fit+surface-damped",
+            "max_mm": 34.71,
+            "stretch95": 1.161,
+            "bad_edges": 2,
+            "edges": 6750,
+            "vertices": 739,
+            "samples": 5585,
+            "depth_mm": 36.288,
+            "loss": 5.657147924361741e-05,
+            "crossings": 611,
+            "self": 23,
+            "collapsed": 0,
+            "expanded": 14,
+            "reversed": 6,
+            "reasons": [
+              "self intersections increased",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              91.64168043211673,
+              91.62114476814293
+            ]
+          },
+          {
+            "method": "knit-section-fit+surface-damped",
+            "max_mm": 17.36,
+            "stretch95": 1.079,
+            "bad_edges": 2,
+            "edges": 6750,
+            "vertices": 943,
+            "samples": 7020,
+            "depth_mm": 42.236,
+            "loss": 8.886576640907875e-05,
+            "crossings": 482,
+            "self": 16,
+            "collapsed": 0,
+            "expanded": 4,
+            "reversed": 6,
+            "reasons": [
+              "self intersections increased",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              106.52487503693338,
+              106.51508026942017
+            ]
+          },
+          {
+            "method": "knit-section-fit+clearance-damped",
+            "max_mm": 68.71,
+            "stretch95": 1.325,
+            "bad_edges": 4,
+            "edges": 6750,
+            "vertices": 510,
+            "samples": 3809,
+            "depth_mm": 22.548,
+            "loss": 1.5603141840563518e-05,
+            "crossings": 583,
+            "self": 83,
+            "collapsed": 0,
+            "expanded": 37,
+            "reversed": 18,
+            "reasons": [
+              "self intersections increased",
+              "reversed rest normals",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              61.29576730756935,
+              61.51961121311309
+            ]
+          },
+          {
+            "method": "knit-section-fit+clearance-damped",
+            "max_mm": 34.35,
+            "stretch95": 1.161,
+            "bad_edges": 2,
+            "edges": 6750,
+            "vertices": 734,
+            "samples": 5565,
+            "depth_mm": 35.997,
+            "loss": 5.544349270926952e-05,
+            "crossings": 614,
+            "self": 42,
+            "collapsed": 0,
+            "expanded": 10,
+            "reversed": 8,
+            "reasons": [
+              "self intersections increased",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              91.59037153970547,
+              91.66224081761779
+            ]
+          },
+          {
+            "method": "knit-section-fit+clearance-damped",
+            "max_mm": 17.18,
+            "stretch95": 1.08,
+            "bad_edges": 0,
+            "edges": 6750,
+            "vertices": 939,
+            "samples": 7002,
+            "depth_mm": 42.127,
+            "loss": 8.82162531549721e-05,
+            "crossings": 482,
+            "self": 30,
+            "collapsed": 0,
+            "expanded": 2,
+            "reversed": 6,
+            "reasons": [
+              "self intersections increased",
+              "cuff displaced"
+            ],
+            "cuff_mm": [
+              106.94160646652463,
+              106.9756207409387
+            ]
+          }
+        ],
+        "cuff_mm": [
+          15.31927293268621,
+          14.921682409839478
+        ]
+      },
+      "pose": {
+        "backend": "graph-fallback",
+        "vertices": 2511,
+        "matched": 2167,
+        "preserved": 0,
+        "changed": 0,
+        "fallback": null,
+        "seconds": 0.117,
+        "pose": {
+          "method": "original",
+          "before": [
+            {
+              "pose": "rest",
+              "vertices": 189,
+              "samples": 1022,
+              "depth_mm": 16.192
+            },
+            {
+              "pose": "idle",
+              "vertices": 243,
+              "samples": 1268,
+              "depth_mm": 32.607
+            },
+            {
+              "pose": "walk L",
+              "vertices": 240,
+              "samples": 1239,
+              "depth_mm": 33.692
+            },
+            {
+              "pose": "walk R",
+              "vertices": 233,
+              "samples": 1225,
+              "depth_mm": 33.409
+            },
+            {
+              "pose": "wave",
+              "vertices": 227,
+              "samples": 1203,
+              "depth_mm": 32.607
+            },
+            {
+              "pose": "raise",
+              "vertices": 204,
+              "samples": 1081,
+              "depth_mm": 30.898
+            },
+            {
+              "pose": "squat",
+              "vertices": 224,
+              "samples": 1189,
+              "depth_mm": 28.71
+            }
+          ],
+          "after": [
+            {
+              "pose": "rest",
+              "vertices": 189,
+              "samples": 1022,
+              "depth_mm": 16.192
+            },
+            {
+              "pose": "idle",
+              "vertices": 243,
+              "samples": 1268,
+              "depth_mm": 32.607
+            },
+            {
+              "pose": "walk L",
+              "vertices": 240,
+              "samples": 1239,
+              "depth_mm": 33.692
+            },
+            {
+              "pose": "walk R",
+              "vertices": 233,
+              "samples": 1225,
+              "depth_mm": 33.409
+            },
+            {
+              "pose": "wave",
+              "vertices": 227,
+              "samples": 1203,
+              "depth_mm": 32.607
+            },
+            {
+              "pose": "raise",
+              "vertices": 204,
+              "samples": 1081,
+              "depth_mm": 30.898
+            },
+            {
+              "pose": "squat",
+              "vertices": 224,
+              "samples": 1189,
+              "depth_mm": 28.71
+            }
+          ],
+          "accepted": false,
+          "quality_status": "rejected",
+          "baseline_exact": [
+            {
+              "pose": "rest",
+              "self": 6,
+              "contacts": 349,
+              "collapsed": 0,
+              "expanded": 0
+            },
+            {
+              "pose": "idle",
+              "self": 111,
+              "contacts": 435,
+              "collapsed": 6,
+              "expanded": 36
+            },
+            {
+              "pose": "walk L",
+              "self": 82,
+              "contacts": 426,
+              "collapsed": 5,
+              "expanded": 35
+            },
+            {
+              "pose": "walk R",
+              "self": 85,
+              "contacts": 425,
+              "collapsed": 3,
+              "expanded": 35
+            },
+            {
+              "pose": "wave",
+              "self": 113,
+              "contacts": 432,
+              "collapsed": 9,
+              "expanded": 25
+            },
+            {
+              "pose": "raise",
+              "self": 6,
+              "contacts": 354,
+              "collapsed": 0,
+              "expanded": 54
+            },
+            {
+              "pose": "squat",
+              "self": 50,
+              "contacts": 409,
+              "collapsed": 6,
+              "expanded": 43
+            }
+          ],
+          "cuff_mm": [
+            15.31927293268621,
+            14.921682409839478
+          ],
+          "candidates": [
+            {
+              "method": "sleeve-center+pose",
+              "loss": 0.001144596804487177,
+              "rest_quality": {
+                "self": 208,
+                "collapsed": 22,
+                "expanded": 59,
+                "reversed": 51,
+                "reasons": [
+                  "self intersections increased",
+                  "collapsed faces",
+                  "reversed rest normals"
+                ]
+              },
+              "cuff_mm": [
+                6.5906395319507505,
+                5.566605798477871
+              ],
+              "frames": []
+            },
+            {
+              "method": "WeightXfer+pose",
+              "loss": 0.004604579753805871,
+              "rest_quality": {
+                "self": 170,
+                "collapsed": 5,
+                "expanded": 59,
+                "reversed": 30,
+                "reasons": [
+                  "self intersections increased",
+                  "reversed rest normals"
+                ]
+              },
+              "cuff_mm": [
+                6.891080425631229,
+                6.85825782951644
+              ],
+              "frames": []
+            },
+            {
+              "method": "sleeve-center",
+              "loss": 0.390207057455826,
+              "rest_quality": {
+                "self": 63,
+                "collapsed": 18,
+                "expanded": 27,
+                "reversed": 23,
+                "reasons": [
+                  "self intersections increased",
+                  "collapsed faces",
+                  "reversed rest normals"
+                ]
+              },
+              "cuff_mm": [
+                6.711488966257794,
+                6.426081211821809
+              ],
+              "frames": []
+            },
+            {
+              "method": "WeightXfer",
+              "loss": 0.43609173582994043,
+              "rest_quality": {
+                "self": 6,
+                "collapsed": 0,
+                "expanded": 0,
+                "reversed": 0,
+                "reasons": [
+                  "walk L: new intersection or deformation"
+                ]
+              },
+              "cuff_mm": [
+                15.31927293268621,
+                14.921682409839478
+              ],
+              "frames": [
+                {
+                  "pose": "rest",
+                  "self": 6,
+                  "contacts": 349,
+                  "collapsed": 0,
+                  "expanded": 0
+                },
+                {
+                  "pose": "idle",
+                  "self": 101,
+                  "contacts": 383,
+                  "collapsed": 8,
+                  "expanded": 4
+                },
+                {
+                  "pose": "walk L",
+                  "self": 97,
+                  "contacts": 392,
+                  "collapsed": 4,
+                  "expanded": 3
+                }
+              ]
+            },
+            {
+              "method": "anatomical",
+              "loss": 0.4392491319881632,
+              "rest_quality": {
+                "self": 6,
+                "collapsed": 0,
+                "expanded": 0,
+                "reversed": 0,
+                "reasons": [
+                  "walk L: new intersection or deformation"
+                ]
+              },
+              "cuff_mm": [
+                15.31927293268621,
+                14.921682409839478
+              ],
+              "frames": [
+                {
+                  "pose": "rest",
+                  "self": 6,
+                  "contacts": 349,
+                  "collapsed": 0,
+                  "expanded": 0
+                },
+                {
+                  "pose": "idle",
+                  "self": 99,
+                  "contacts": 381,
+                  "collapsed": 8,
+                  "expanded": 4
+                },
+                {
+                  "pose": "walk L",
+                  "self": 97,
+                  "contacts": 387,
+                  "collapsed": 4,
+                  "expanded": 3
+                }
+              ]
+            }
+          ],
+          "reason": "No candidate passed independent geometry checks"
+        }
+      },
+      "new_self": 6
+    }
+  },
+  "limitations": "No combined outfit in motion, no modified morphology, no browser/Unity. All three Pose Fit results rejected; no animation-quality certification."
+}

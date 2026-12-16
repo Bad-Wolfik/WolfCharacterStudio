@@ -1,0 +1,318 @@
+{
+  "assetsLocation": "/wolf-assets/",
+  "format": "vrm",
+  "traitsDirectory": "male/",
+  "thumbnailsDirectory": "male/",
+  "exportScale": 1,
+  "animationPath": [
+    "./animations/1_T-Pose.fbx",
+    "./animations/2_Idle.fbx",
+    "./animations/3_Walking.fbx",
+    "./animations/4_Waving.fbx"
+  ],
+  "traitIconsDirectorySvg": "icons/",
+  "defaultCullingLayer": -1,
+  "defaultCullingDistance": [
+    0.1,
+    0.01
+  ],
+  "requiredTraits": [
+    "Body"
+  ],
+  "initialTraits": [
+    "Body"
+  ],
+  "randomTraits": [
+    "Chest",
+    "Waist",
+    "Shoes",
+    "Head"
+  ],
+  "colliderTraits": [
+    "Body"
+  ],
+  "offset": [
+    0.0,
+    0.48,
+    0.0
+  ],
+  "traits": [
+    {
+      "trait": "Body",
+      "name": "Базовая модель",
+      "icon": "",
+      "type": "mesh",
+      "iconGradient": "",
+      "iconSvg": "BODY.svg",
+      "cullingLayer": -1,
+      "cameraTarget": {
+        "distance": 3.0,
+        "height": 0.8
+      },
+      "cullingDistance": [
+        0.1,
+        0.01
+      ],
+      "collection": [
+        {
+          "id": "wolf_male",
+          "name": "Базовый персонаж",
+          "directory": "base.vrm",
+          "thumbnail": "base.svg"
+        }
+      ]
+    },
+    {
+      "trait": "Head",
+      "name": "Причёски",
+      "icon": "",
+      "type": "mesh",
+      "iconGradient": "",
+      "iconSvg": "HEAD.svg",
+      "cullingLayer": -1,
+      "cameraTarget": {
+        "distance": 1.2,
+        "height": 1.62
+      },
+      "cullingDistance": [
+        0.1,
+        0.01
+      ],
+      "collection": [
+        {
+          "id": "wolf_crop_hair",
+          "name": "Короткая стрижка",
+          "directory": "wardrobe/crop_hair.vrm",
+          "thumbnail": "wardrobe/crop_hair.svg"
+        },
+        {
+          "id": "wolf_side_hair",
+          "name": "Косая чёлка",
+          "directory": "wardrobe/side_hair.vrm",
+          "thumbnail": "wardrobe/side_hair.svg"
+        },
+        {
+          "id": "wolf_bob_hair",
+          "name": "Каре",
+          "directory": "wardrobe/bob_hair.vrm",
+          "thumbnail": "wardrobe/bob_hair.svg"
+        },
+        {
+          "id": "wolf_lib_bob",
+          "name": "Каре · примерка",
+          "directory": "library/bob.vrm",
+          "thumbnail": "library/bob.png"
+        },
+        {
+          "id": "wolf_lib_short",
+          "name": "Короткие волосы · примерка",
+          "directory": "library/short.vrm",
+          "thumbnail": "library/short.png"
+        },
+        {
+          "id": "wolf_lib_pony",
+          "name": "Конский хвост · примерка",
+          "directory": "library/pony.vrm",
+          "thumbnail": "library/pony.png"
+        },
+        {
+          "id": "wolf_lib_hm_short",
+          "name": "Wolf — короткие пряди",
+          "directory": "library/hm_short.vrm",
+          "thumbnail": "library/hm_short.png"
+        },
+        {
+          "id": "wolf_lib_hm_bob",
+          "name": "Wolf — удлинённые пряди",
+          "directory": "library/hm_bob.vrm",
+          "thumbnail": "library/hm_bob.png"
+        }
+      ]
+    },
+    {
+      "trait": "Hands",
+      "name": "Перчатки",
+      "icon": "",
+      "type": "mesh",
+      "iconGradient": "",
+      "iconSvg": "HANDS.svg",
+      "cullingLayer": -1,
+      "cameraTarget": {
+        "distance": 3.0,
+        "height": 0.8
+      },
+      "cullingDistance": [
+        0.1,
+        0.01
+      ],
+      "collection": []
+    },
+    {
+      "trait": "Shoes",
+      "name": "Обувь",
+      "icon": "",
+      "type": "mesh",
+      "iconGradient": "",
+      "iconSvg": "SHOES.svg",
+      "cullingLayer": -1,
+      "cameraTarget": {
+        "distance": 1.4,
+        "height": 0.22
+      },
+      "cullingDistance": [
+        0.1,
+        0.01
+      ],
+      "collection": [
+        {
+          "id": "wolf_sneakers",
+          "name": "Кеды",
+          "directory": "wardrobe/sneakers.vrm",
+          "thumbnail": "wardrobe/sneakers.svg"
+        }
+      ]
+    },
+    {
+      "trait": "Chest",
+      "name": "Верхняя одежда",
+      "icon": "",
+      "type": "mesh",
+      "iconGradient": "",
+      "iconSvg": "CHEST.svg",
+      "cullingLayer": -1,
+      "cameraTarget": {
+        "distance": 2.65,
+        "height": 1.12
+      },
+      "cullingDistance": [
+        0.1,
+        0.01
+      ],
+      "collection": [
+        {
+          "id": "wolf_tee",
+          "name": "Футболка",
+          "directory": "wardrobe/tee.vrm",
+          "thumbnail": "wardrobe/tee.svg"
+        },
+        {
+          "id": "wolf_sweater",
+          "name": "Лонгслив",
+          "directory": "wardrobe/sweater.vrm",
+          "thumbnail": "wardrobe/sweater.svg"
+        },
+        {
+          "id": "wolf_lib_tee_mh",
+          "name": "Футболка MakeHuman · примерка",
+          "directory": "library/tee_mh.vrm",
+          "thumbnail": "library/tee_mh.png"
+        },
+        {
+          "id": "wolf_lib_polo_mh",
+          "name": "Рубашка-поло · примерка",
+          "directory": "library/polo_mh.vrm",
+          "thumbnail": "library/polo_mh.png"
+        },
+        {
+          "id": "wolf_lib_tank_mh",
+          "name": "Майка · примерка",
+          "directory": "library/tank_mh.vrm",
+          "thumbnail": "library/tank_mh.png"
+        },
+        {
+          "id": "wolf_lib_knit_mh",
+          "name": "Вязаный свитер · примерка",
+          "directory": "library/knit_mh.vrm",
+          "thumbnail": "library/knit_mh.png"
+        },
+        {
+          "id": "wolf_lib_dressshirt",
+          "name": "Рубашка с воротником · примерка",
+          "directory": "library/dressshirt.vrm",
+          "thumbnail": "library/dressshirt.png"
+        },
+        {
+          "id": "wolf_lib_hoodie",
+          "name": "Худи · примерка",
+          "directory": "library/hoodie.vrm",
+          "thumbnail": "library/hoodie.png"
+        },
+        {
+          "id": "wolf_lib_turtleneck",
+          "name": "Свитер с высоким воротом · примерка",
+          "directory": "library/turtleneck.vrm",
+          "thumbnail": "library/turtleneck.png"
+        }
+      ]
+    },
+    {
+      "trait": "Neck",
+      "name": "Украшения",
+      "icon": "",
+      "type": "mesh",
+      "iconGradient": "",
+      "iconSvg": "NECK.svg",
+      "cullingLayer": -1,
+      "cameraTarget": {
+        "distance": 3.0,
+        "height": 0.8
+      },
+      "cullingDistance": [
+        0.1,
+        0.01
+      ],
+      "collection": []
+    },
+    {
+      "trait": "Waist",
+      "name": "Нижняя одежда",
+      "icon": "",
+      "type": "mesh",
+      "iconGradient": "",
+      "iconSvg": "WAIST.svg",
+      "cullingLayer": -1,
+      "cameraTarget": {
+        "distance": 2.8,
+        "height": 0.68
+      },
+      "cullingDistance": [
+        0.1,
+        0.01
+      ],
+      "collection": [
+        {
+          "id": "wolf_jeans",
+          "name": "Джинсы",
+          "directory": "wardrobe/jeans.vrm",
+          "thumbnail": "wardrobe/jeans.svg"
+        },
+        {
+          "id": "wolf_shorts",
+          "name": "Шорты",
+          "directory": "wardrobe/shorts.vrm",
+          "thumbnail": "wardrobe/shorts.svg"
+        },
+        {
+          "id": "wolf_lib_longskirt_mh",
+          "name": "Длинная юбка · примерка",
+          "directory": "library/longskirt_mh.vrm",
+          "thumbnail": "library/longskirt_mh.png"
+        },
+        {
+          "id": "wolf_lib_tierskirt_mh",
+          "name": "Многоярусная юбка · примерка",
+          "directory": "library/tierskirt_mh.vrm",
+          "thumbnail": "library/tierskirt_mh.png"
+        },
+        {
+          "id": "wolf_lib_denim",
+          "name": "Джинсы (текстура) · примерка",
+          "directory": "library/denim.vrm",
+          "thumbnail": "library/denim.png"
+        }
+      ]
+    }
+  ],
+  "textureCollections": [],
+  "colorCollections": []
+}

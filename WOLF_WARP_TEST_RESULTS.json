@@ -1,0 +1,162 @@
+[
+  {
+    "sex": "female",
+    "item": "denim.vrm",
+    "before": 1284,
+    "after": 223,
+    "moved": 1112,
+    "max_mm": 24.96
+  },
+  {
+    "sex": "female",
+    "item": "dressshirt.vrm",
+    "before": 1318,
+    "after": 199,
+    "moved": 1167,
+    "max_mm": 24.93
+  },
+  {
+    "sex": "female",
+    "item": "hoodie.vrm",
+    "before": 1530,
+    "after": 423,
+    "moved": 1158,
+    "max_mm": 24.96
+  },
+  {
+    "sex": "female",
+    "item": "knit_mh.vrm",
+    "before": 798,
+    "after": 250,
+    "moved": 567,
+    "max_mm": 24.99
+  },
+  {
+    "sex": "female",
+    "item": "longskirt_mh.vrm",
+    "before": 1021,
+    "after": 0,
+    "moved": 1069,
+    "max_mm": 23.85
+  },
+  {
+    "sex": "female",
+    "item": "polo_mh.vrm",
+    "before": 117,
+    "after": 0,
+    "moved": 125,
+    "max_mm": 22.81
+  },
+  {
+    "sex": "female",
+    "item": "tank_mh.vrm",
+    "before": 105,
+    "after": 0,
+    "moved": 115,
+    "max_mm": 12.76
+  },
+  {
+    "sex": "female",
+    "item": "tee_mh.vrm",
+    "before": 18,
+    "after": 0,
+    "moved": 20,
+    "max_mm": 8.76
+  },
+  {
+    "sex": "female",
+    "item": "tierskirt_mh.vrm",
+    "before": 1006,
+    "after": 0,
+    "moved": 1091,
+    "max_mm": 24.38
+  },
+  {
+    "sex": "female",
+    "item": "turtleneck.vrm",
+    "before": 1624,
+    "after": 274,
+    "moved": 1402,
+    "max_mm": 24.92
+  },
+  {
+    "sex": "male",
+    "item": "denim.vrm",
+    "before": 1441,
+    "after": 336,
+    "moved": 1153,
+    "max_mm": 24.91
+  },
+  {
+    "sex": "male",
+    "item": "dressshirt.vrm",
+    "before": 1567,
+    "after": 388,
+    "moved": 1214,
+    "max_mm": 24.92
+  },
+  {
+    "sex": "male",
+    "item": "hoodie.vrm",
+    "before": 1984,
+    "after": 701,
+    "moved": 1323,
+    "max_mm": 24.98
+  },
+  {
+    "sex": "male",
+    "item": "knit_mh.vrm",
+    "before": 1019,
+    "after": 228,
+    "moved": 816,
+    "max_mm": 24.87
+  },
+  {
+    "sex": "male",
+    "item": "longskirt_mh.vrm",
+    "before": 1264,
+    "after": 51,
+    "moved": 1218,
+    "max_mm": 24.98
+  },
+  {
+    "sex": "male",
+    "item": "polo_mh.vrm",
+    "before": 334,
+    "after": 35,
+    "moved": 313,
+    "max_mm": 24.2
+  },
+  {
+    "sex": "male",
+    "item": "tank_mh.vrm",
+    "before": 1,
+    "after": 0,
+    "moved": 9,
+    "max_mm": 3.02
+  },
+  {
+    "sex": "male",
+    "item": "tee_mh.vrm",
+    "before": 50,
+    "after": 0,
+    "moved": 54,
+    "max_mm": 18.64
+  },
+  {
+    "sex": "male",
+    "item": "tierskirt_mh.vrm",
+    "before": 730,
+    "after": 0,
+    "moved": 771,
+    "max_mm": 24.68
+  },
+  {
+    "sex": "male",
+    "item": "turtleneck.vrm",
+    "before": 1781,
+    "after": 461,
+    "moved": 1354,
+    "max_mm": 24.97
+  }
+]

@@ -1,0 +1,8 @@
+Wolf Character Studio 1.0e — reliable Pose Fit application
+Requires installed 1.0c or 1.0d and the previous Wolf wardrobe / Warp assets. Includes the 1.0d solver. Not a standalone project.
+1. Stop Vite and Wolf Warp (Ctrl+C). Extract with overwrite into Wolf Character Studio.
+2. Start start-wolf-warp.cmd. Console must display Wolf Warp 1.0e (Pose Fit): http://127.0.0.1:5185. Start npm run dev; reload Ctrl+F5.
+3. Equip jeans and knit sweater. In Wardrobe click Prepare entire outfit, or leave Auto preparation checked and enter Animations. The program fits the lower layer then upper layer; wait for both calculations. A busy server can take a while. Do not change the body/outfit.
+4. In Animations, top-left status reports actual preparation for bottom and top (Pose Fit, samples before and after, or an explicit error/weights-only). If geometry is rejected or unsupported, do not interpret this as successful correction of garment shape. To compare raw animation, disable Auto preparation before opening Animations.
+5. Changes to figure, fitting controls, or lower layer invalidate related preparation. In editing, prepare again as needed. Undo preparation restores pre-preparation geometry and original weights.
+Tests in this release: TypeScript transpilation of changed JSX/JS; simulated API tests of preparation, repeat, invalidation, rollback, stale response, old server, missing geometry; integration of both real JS modules with mock meshes and API; live Python HTTP health endpoint. Browser/Windows rendering not verified. Geometry solver is unchanged from 1.0d; no new numerical quality claims. Remaining visual defects, especially shoulder/cuff and jeans intersections, are possible even if preparation succeeds. No cloth simulation or corrected VRM export.

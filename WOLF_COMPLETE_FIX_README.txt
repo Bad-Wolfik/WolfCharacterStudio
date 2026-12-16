@@ -1,0 +1,1 @@
+Install over working v0.7 or later. Contains v0.8a + v0.9a (later files override earlier files). Stop both servers, extract into project root, restart. No assets changed. Relative imports of included JS/JSX files checked against v0.7 source snapshot. Browser not tested.
