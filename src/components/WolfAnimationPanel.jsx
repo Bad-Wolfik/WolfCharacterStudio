@@ -1,3 +1,7 @@
+import {previewSleeves} from '../library/wolfSleeveMask';
+import {previewTeeDenim} from '../library/wolfTeeDenim';
+import {previewAutoMask} from '../library/wolfAutoMask';
+import {downloadWolfOutfit} from '../library/wolfOutfitDiagnostic';
 import React, {useContext, useEffect, useRef, useState} from 'react';
 import {SceneContext} from '../context/SceneContext';
 import {WOLF_MOTIONS} from '../library/wolfPreviewMotion';
@@ -14,6 +18,52 @@ export default function WolfAnimationPanel({loadedAnimationName, loadError, rand
   const [hasModel,setHasModel]=useState(false);
   const [mouseLook,setMouseLook]=useState(false);
   const inputRef=useRef(null);
+  const [maskMode,setMaskMode]=useState('off');
+  const [maskInfo,setMaskInfo]=useState('');
+  const activeMask=useRef(null);
+  const [exporting,setExporting]=useState(false);
+  React.useLayoutEffect(()=>{
+    let mask=null,last=null;
+    const groups=['Body','Chest','Waist'];
+    const release=()=>{if(mask)mask.restore();mask=null;activeMask.current=null;};
+    const stamp=()=>groups.flatMap(group=>{
+      const vrm=characterManager.getCurrentTraitVRM(group);
+      const values=[characterManager.getCurrentTraitID(group),vrm];
+      vrm?.scene?.traverse(m=>{
+        if(!m.isSkinnedMesh||!m.geometry)return;
+        values.push(m.geometry);
+        for(const a of [m.geometry.index,...['position','skinIndex','skinWeight'].map(k=>m.geometry.getAttribute(k))])
+          values.push(a,a?.version??a?.data?.version??0);
+      });
+      return values;
+    });
+    const tick=()=>{
+      if(!characterManager||busy||characterManager.wolfSkinBusy||characterManager.wolfPreparingOutfit){
+        release();last=null;setMaskMode('off');setMaskInfo('');return;
+      }
+      if(mask?.active())return;
+      if(mask)last=null;
+      release();
+      const next=stamp();
+      if(last&&next.length===last.length&&next.every((v,i)=>v===last[i]))return;
+      last=next;
+      const id=g=>characterManager.getCurrentTraitID(g);
+      const candidates=[];
+      if(id('Body')==='wolf_female'&&id('Chest')==='wolf_lib_tee_mh'&&id('Waist')==='wolf_lib_denim')
+        candidates.push(['teeDenim',()=>previewTeeDenim(characterManager,()=>{},manager?.wolfPreview)]);
+      if(id('Chest')==='wolf_lib_knit_mh')
+        candidates.push(['sleeves',()=>previewSleeves(characterManager,()=>{})]);
+      candidates.push(['auto',()=>previewAutoMask(characterManager,()=>{})]);
+      for(const [mode,start] of candidates){
+        try{mask=start();}catch(e){console.warn('Wolf automatic preview',e);mask=null;}
+        if(mask){activeMask.current=mask;setMaskMode(mode);setMaskInfo(mask.message||'Автоматическая маска рукавов · предпросмотр');return;}
+      }
+      setMaskMode('off');setMaskInfo('Автопосадка: совместимая маска не найдена · базовая посадка');
+    };
+    const timer=setInterval(tick,250);
+    return ()=>{clearInterval(timer);release();};
+  },[characterManager,busy,manager]);
+
   useEffect(()=>{
     if(!manager)return;
     lookAtManager?.setActive(false);
@@ -42,6 +92,15 @@ export default function WolfAnimationPanel({loadedAnimationName, loadError, rand
   const pause=()=>{manager?.pause();setPlaying(false);};
   const reset=()=>{manager?.setTime(0);if(manager?.wolfPreview.active)manager.wolfPreview.apply();};
   const setLook=()=>{const v=!mouseLook;lookAtManager?.setActive(v);setMouseLook(v);};
+  const capture=async()=>{
+    setError('');setExporting(true);
+    try{
+      const mask=activeMask.current;
+      if(mask&&!mask.active())throw Error('Комплект изменился. Повторите снимок.');
+      await downloadWolfOutfit(characterManager,manager,maskMode,mask?.baseIndices);
+    }catch(e){setError('Снимок геометрии: '+(e.message||String(e)));}
+    finally{setExporting(false);}
+  };
   const file=async(e)=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;setError('');try{await onAnimationFile?.(f);}catch(err){setError(err?.message||String(err));}};
   return <div className={styles.wolfPoseBar} style={{flexDirection:'column',maxWidth:'calc(100vw - 280px)',zIndex:1020,alignItems:'stretch',gap:6}} aria-label="Предпросмотр анимаций Wolf">
     <div style={{display:'flex',gap:6,alignItems:'center',justifyContent:'center',flexWrap:'wrap'}}>
@@ -64,8 +123,9 @@ export default function WolfAnimationPanel({loadedAnimationName, loadError, rand
       <input ref={inputRef} type="file" accept=".fbx" hidden onChange={file}/>
       <button type="button" onClick={setLook}>{mouseLook?'Взгляд: вкл.':'Взгляд: выкл.'}</button>
       <button type="button" onClick={()=>toggleDebugMode?.(!debugMode)}>{debugMode?'Обычный вид':'Сетка'}</button>
+      <button type="button" disabled={busy||exporting||!hasModel} title="Сохранить локальный ZIP с сетками тела и одежды в текущей позе для диагностики." onClick={capture}>{exporting?'Сохранение…':'Снимок геометрии'}</button>
       {randomize&&<button type="button" disabled={busy} onClick={()=>{toggleDebugMode?.(false);lookAtManager?.setActive(false);manager?.pause();randomize();}}>Случайный образ</button>}
     </div>
-    <div role="status" style={{textAlign:'center',color:error||loadError?'#ffb1a8':'#b8c5d5',padding:2}}>{error||loadError||(!hasModel?'Нет загруженного персонажа':`${playing?'Воспроизведение':'Пауза'} · ${speed}× · ${selected==='external'?'FBX':'встроенный тест движений'}`)}</div>
+    <div role="status" style={{textAlign:'center',color:error||loadError?'#ffb1a8':'#b8c5d5',padding:2}}>{error||loadError||maskInfo||(!hasModel?'Нет загруженного персонажа':`${playing?'Воспроизведение':'Пауза'} · ${speed}× · ${selected==='external'?'FBX':'встроенный тест движений'}`)}</div>
   </div>;
 }

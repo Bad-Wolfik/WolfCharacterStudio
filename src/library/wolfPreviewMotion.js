@@ -1,5 +1,6 @@
 // Original diagnostic motions, independent of external FBX assets.
 import * as THREE from 'three';
+import {fittedArms, outfitFrames} from './wolfArmMotion.js';
 
 export const WOLF_MOTIONS = [
   { id: 'rest', name: 'T-поза', duration: 1 },
@@ -10,7 +11,7 @@ export const WOLF_MOTIONS = [
   { id: 'bend', name: 'Наклон и поворот', duration: 3 },
   { id: 'squat', name: 'Сгибание коленей', duration: 3 },
 ];
-const bones = ['hips','spine','chest','upperChest','neck','head', ...['left','right'].flatMap(s=>['UpperArm','LowerArm','Hand','UpperLeg','LowerLeg','Foot'].map(n=>s+n))];
+const bones = ['hips','spine','chest','upperChest','neck','head', ...['left','right'].flatMap(s=>['Shoulder','UpperArm','LowerArm','Hand','UpperLeg','LowerLeg','Foot'].map(n=>s+n))];
 const rad = Math.PI/180;
 const X = new THREE.Vector3(1,0,0), Y = new THREE.Vector3(0,1,0), Z = new THREE.Vector3(0,0,1);
 const qx = new THREE.Quaternion(), qy = new THREE.Quaternion(), qz = new THREE.Quaternion(), delta = new THREE.Quaternion();
@@ -37,7 +38,14 @@ export class WolfPreviewMotion {
   }
   restoreModel(model){for(const e of model.entries.values())e.node.quaternion.copy(e.rest);}
   unregister(vrm){const m=this.models.get(vrm);if(m)this.restoreModel(m);this.models.delete(vrm);}
-  restore(){for(const [vrm,m] of this.models){this.restoreModel(m);vrm.scene.updateWorldMatrix(true,true);}}
+  // The animation panel owns the optional outfit. Refresh an already paused
+  // pose on both attach and detach, without starting an external clip.
+  setOutfitDriver(driver){
+    this.outfitDriver=driver;
+    if(this.active)this.apply();
+    else driver?.({});
+  }
+  restore(){this.outfitDriver?.({});for(const [vrm,m] of this.models){this.restoreModel(m);vrm.scene.updateWorldMatrix(true,true);}}
   clear(){this.restore();this.models.clear();this.active=false;this.paused=true;}
   start(){this.active=true;this.speed=1;this.select(1);}
   stop(){this.active=false;this.paused=true;this.restore();}
@@ -47,14 +55,16 @@ export class WolfPreviewMotion {
   tick(dt){if(!this.active||this.paused)return;this.setTime(this.time+dt*this.speed);}
   apply(){
     const id=this.motion.id, phase=this.time/this.motion.duration*Math.PI*2, s=Math.sin(phase), lift=(1-Math.cos(phase))/2;
+    this.outfitDriver?.(outfitFrames(id,phase));
     for(const [vrm,m] of this.models){
       this.restoreModel(m);
       if(id==='rest'){vrm.scene.updateWorldMatrix(true,true);continue;}
       // Rotate relative to each bone's original world orientation. Parent motion is inherited.
-      const rot=(name,x=0,y=0,z=0)=>{
+      const rot=(name,x=0,y=0,z=0,rollFirst=false)=>{
         const e=m.entries.get(name);if(!e)return;
         qx.setFromAxisAngle(X,x*rad);qy.setFromAxisAngle(Y,y*rad);qz.setFromAxisAngle(Z,z*rad);
-        delta.copy(qx).multiply(qy).multiply(qz);
+        if(rollFirst)delta.copy(qz).multiply(qy).multiply(qx);
+        else delta.copy(qx).multiply(qy).multiply(qz);
         const local=e.world.clone().invert().multiply(delta).multiply(e.world);
         e.node.quaternion.copy(e.rest).multiply(local).normalize();
       };
@@ -68,8 +78,16 @@ export class WolfPreviewMotion {
         if(id==='raise'){armDown=66-135*lift;elbow=4;}
         if(id==='bend'){armDown=57;armSwing=8*s;}
         if(id==='squat'){armDown=50;armSwing=-20*lift;leg=-40*lift;knee=75*lift;foot=-32*lift;}
-        rot(side+'UpperArm',armSwing,0,-sign*armDown);
-        rot(side+'LowerArm',0,-sign*elbow,elbowZ);
+        const arm=this.outfitDriver && fittedArms(id,phase,side,sign);
+        if(arm){
+          rot(side+'Shoulder',...arm.Shoulder,true);
+          rot(side+'UpperArm',...arm.UpperArm,true);
+          rot(side+'LowerArm',...arm.LowerArm,true);
+          rot(side+'Hand',...arm.Hand,true);
+        } else {
+          rot(side+'UpperArm',armSwing,0,-sign*armDown);
+          rot(side+'LowerArm',0,-sign*elbow,elbowZ);
+        }
         rot(side+'UpperLeg',leg,0,0);rot(side+'LowerLeg',knee,0,0);rot(side+'Foot',foot,0,0);
       }
       if(id==='idle')rot('spine',0,0,0);

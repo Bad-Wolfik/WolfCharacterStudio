@@ -45,6 +45,26 @@ def blends(w,m):
     j,v=compact(w);return np.einsum('nk,nkij->nij',v,m[j])
 def deform(v,blend):return np.einsum('nij,nj->ni',blend[:,:3,:3],v)+blend[:,:3,3]
 
+def prefer_topology_variant(base_loss, base_frames, new_loss, new_frames):
+    """Only replace an already accepted surface solution on strict improvement.
+
+    Compare identical control poses, with no increase in exact contacts,
+    self intersections or deformation counts relative to that solution.
+    The independent baseline Quality Gate must also have passed first.
+    """
+    if not np.isfinite([base_loss, new_loss]).all() or new_loss >= base_loss:
+        return False
+    if not base_frames or len(base_frames) != len(new_frames):
+        return False
+    for a,b in zip(base_frames,new_frames):
+        if a.get('pose') != b.get('pose'):
+            return False
+        for k in ('self','contacts','collapsed','expanded'):
+            x,y=a.get(k),b.get(k)
+            if x is None or y is None or not np.isfinite([x,y]).all() or y>x:
+                return False
+    return True
+
 def solve(source,sf,sw,target,tf,old,candidate,raw):
     rig=raw.get('rig');group=raw.get('group');skirt=raw.get('skirt') is True
     if not isinstance(rig,dict) or group not in ('Chest','Waist') or skirt:return None
@@ -161,6 +181,55 @@ def solve(source,sf,sw,target,tf,old,candidate,raw):
                                 indices=indices.tolist(),delta=delta[indices].ravel().tolist()))
             checked[i]=dict(pose=name,self=sc,contacts=bc,collapsed=small,expanded=large)
             initial[i]=rep[0]
+        # Wolf 2.1: refine accepted PSD or add a sample for a unique control pose.
+        from wolf_strain import proposals
+        for i,(name,blend,_) in enumerate(ctx):
+            if not i or distance2(keys[i],keys[0])<1e-6:continue
+            radius=min(.48,min(distance2(keys[i],k) for j,k in enumerate(keys) if i!=j))
+            if radius<1e-6:continue
+            entry=next((s for s in samples if s['pose']==name),None)
+            delta=np.zeros_like(v)
+            if entry is not None:
+                delta[entry['indices']]=np.asarray(entry['delta']).reshape(-1,3)
+            posed=deform(v+delta,blend)
+            base=checked[i]
+            if not (base['collapsed'] or base['expanded']):continue
+            prior,_=eval(v+delta,[ctx[i]])
+            def strain(p):
+                length=np.linalg.norm(p[edges[:,0]]-p[edges[:,1]],axis=1)
+                return np.mean((length[valid_edges]/base_len[valid_edges]-1)**2)
+            def candidates():
+                # Combine area relaxation with the existing sampled body clearance gradient.
+                _,_,push=eval(v+delta,[ctx[i]],True)
+                for shape in proposals(v,tf,posed,blend,delta,iv):
+                    for strength in (.65,.2,0.):
+                        change=shape+strength*push
+                        length=np.linalg.norm(change,axis=1)
+                        change*=np.minimum(1,.018/np.maximum(length,1e-10))[:,None]
+                        yield change.astype(np.float32).astype(float)
+            for trial in candidates():
+                if not acceptable(v+trial,.05):continue
+                q=deform(v+trial,blend)
+                small,large=area_bad(q,v)
+                if small>base['collapsed'] or large>base['expanded']:continue
+                if strain(q)>strain(posed):continue
+                loss,rep=eval(v+trial,[ctx[i]])
+                if loss>prior:continue
+                bc=checkers[i].count(q,tf)
+                if bc is None or bc>base['contacts']:continue
+                if bc==base['contacts'] and small+large==base['collapsed']+base['expanded']:continue
+                sc=self_crossings(q,tf,reference=target)
+                if sc is None or sc>base['self']:continue
+                if not geometry_check(v+trial,target,tf,self0)[0]:continue
+                if entry is None:
+                    entry=dict(pose=name,quaternions=keys[i].tolist(),radius2=radius)
+                    samples.append(entry)
+                indices=np.flatnonzero(np.any(trial!=0,axis=1))
+                entry.update(indices=indices.tolist(),delta=trial[indices].ravel().tolist())
+                diagnostics.append(dict(method='strain-2.1',pose=name,old=base['collapsed']+base['expanded'],new=small+large))
+                checked[i]=dict(pose=name,self=sc,contacts=bc,collapsed=small,expanded=large)
+                initial[i]=rep[0]
+                break
         return dict(joints=joints,samples=samples)
 
     old_loss,old_report=eval(target,oldctx)
@@ -212,9 +281,28 @@ def solve(source,sf,sw,target,tf,old,candidate,raw):
             if not valid:continue
             loss,after=eval(v,ctx)
             if loss>=old_loss:continue
+            # The accepted Surface/Cage branch used to return before the
+            # topology candidate was even evaluated. Compare the candidate
+            # against the already accepted solution, not just the old input.
+            used_geo=False
+            from dt_core.geodesic_zones import topology_candidate
+            try:
+                gw,info=topology_candidate(v,tf,w,names,xyz,group)
+                diagnostics.append(dict(info,stage='surface-cage'))
+                if gw is not None:
+                    gctx=contexts(gw)
+                    gloss,gafter=eval(v,gctx)
+                    gvalid,gdetails=verify(v,gctx)
+                    chosen=gvalid and prefer_topology_variant(loss,details['frames'],gloss,gdetails['frames'])
+                    diagnostics.append(dict(method='surface-geodesic',selected=chosen,loss=gloss,base_loss=loss,**gdetails))
+                    if chosen:
+                        w,ctx,loss,after,details=gw,gctx,gloss,gafter,gdetails
+                        used_geo=True
+            except (ValueError,RuntimeError,ImportError) as exc:
+                diagnostics.append(dict(method='surface-geodesic',status='skipped',reason=str(exc)))
             frames=list(details['frames'])
             psd=correctives(v,ctx,frames,after) if raw.get('correctives') is True else None
-            return v,w,dict(method='Anatomical Surface + Cage'+(' + PSD' if psd and psd['samples'] else ''),
+            return v,w,dict(method='Anatomical Surface + Cage'+(' + Geodesic' if used_geo else '')+(' + PSD' if psd and psd['samples'] else ''),
                 correctives=psd,before=old_report,after=after,
                 accepted=True,quality_status='partial',max_mm=round(float(np.linalg.norm(v-target,axis=1).max())*1000,2),
                 baseline_exact=baseline_exact,exact=frames,cuff_mm=details['cuff_mm'],
@@ -224,7 +312,16 @@ def solve(source,sf,sw,target,tf,old,candidate,raw):
     ctx0=contexts(candidate);before_loss,before=eval(target,ctx0)
     variants=[('WeightXfer',target,candidate,ctx0),('original',target,old,contexts(old)),('anatomical',target,anatomical,contexts(anatomical))]
     if group=='Chest':
-        centered=center_sleeves(source,target);variants.append(('sleeve-center',centered,anatomical,variants[-1][3]))
+        centered=center_sleeves(source,target);variants.append(('sleeve-center',centered,anatomical,contexts(anatomical)))
+    # Experimental candidate only. Never bypass independent posed checks.
+    from dt_core.geodesic_zones import topology_candidate
+    try:
+        geo,geo_info=topology_candidate(target,tf,candidate,names,xyz,group)
+        diagnostics.append(geo_info)
+        if geo is not None:
+            variants.append(('geodesic',target,geo,contexts(geo)))
+    except (ValueError,RuntimeError,ImportError) as exc:
+        diagnostics.append({'method':'geodesic','status':'skipped','reason':str(exc)})
     # Evaluate actual posed sample penetration, not just rest. Prefer the least correction among ties.
     options=[]
     for name,v,w,ctx in variants:

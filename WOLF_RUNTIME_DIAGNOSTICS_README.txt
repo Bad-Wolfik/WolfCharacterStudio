@@ -1,0 +1,1 @@
+Wolf 2.0a.1 diagnostics only. Stop Wolf Warp, extract into project root, restart Warp and reload editor. Re-equip sweater and jeans and wait until fitting completes. Send wolf-warp/WOLF_RUNTIME_DIAGNOSTICS.jsonl. Existing JSONL is appended to. No changes to weights, physics, or Quality Gate. HTTP API version stays 5. Do not publish diagnostics unless reviewed.

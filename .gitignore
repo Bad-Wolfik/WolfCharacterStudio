@@ -316,3 +316,20 @@ dist/
 *.mp3
 *.ogg
 *.hdr
+
+# Wolf local files
+node_modules/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+Wolf_2.4_rollback/
+Wolf_2.4_restore.zip
+*.jsonl

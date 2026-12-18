@@ -1,0 +1,29 @@
+model,pose,accepted,contacts_before,contacts_after,self_before,self_after,collapsed_before,collapsed_after,expanded_before,expanded_after
+female-denim,rest,True,141,141,0,0,0,0,0,0
+female-denim,idle,True,141,141,0,0,0,0,0,0
+female-denim,walk L,True,123,122,42,42,1,0,75,75
+female-denim,walk R,True,139,139,37,37,0,0,96,96
+female-denim,wave,True,141,141,0,0,0,0,0,0
+female-denim,raise,True,141,141,0,0,0,0,0,0
+female-denim,squat,True,266,266,0,0,49,49,0,0
+female-knit_mh,rest,True,20,20,4,4,0,0,0,0
+female-knit_mh,idle,True,98,98,178,178,8,7,9,9
+female-knit_mh,walk L,True,82,82,108,108,4,4,9,9
+female-knit_mh,walk R,True,81,81,108,106,4,3,9,9
+female-knit_mh,wave,True,77,77,142,140,9,9,15,13
+female-knit_mh,raise,True,56,56,4,4,0,0,25,25
+female-knit_mh,squat,True,58,58,40,40,23,23,7,7
+male-dressshirt,rest,False,577,577,0,0,0,0,0,0
+male-dressshirt,idle,False,783,783,871,871,47,47,748,748
+male-dressshirt,walk L,False,714,714,675,675,25,25,734,734
+male-dressshirt,walk R,False,707,707,689,689,33,33,728,728
+male-dressshirt,wave,False,769,769,622,622,30,30,424,424
+male-dressshirt,raise,False,684,684,196,196,66,66,578,578
+male-dressshirt,squat,False,590,590,427,427,57,57,524,524
+male-knit_mh,rest,True,30,30,4,4,0,0,0,0
+male-knit_mh,idle,True,115,108,109,109,6,4,36,30
+male-knit_mh,walk L,True,104,104,82,82,5,5,35,35
+male-knit_mh,walk R,True,104,104,85,85,3,3,35,35
+male-knit_mh,wave,True,109,109,103,103,13,13,19,19
+male-knit_mh,raise,True,74,69,4,4,0,0,54,48
+male-knit_mh,squat,True,85,85,50,50,6,6,43,43
